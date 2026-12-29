@@ -54,3 +54,9 @@ Bu program sızma testinin yerini tutmaz.
 ## Lisans
 
 [MIT](LICENSE)
+
+## Makale (ön baskı)
+
+Selçuk Dikici, *An Open Vulnerability Assessment Tool with Distribution-Aware CVE Reporting for Small IT Teams*, 30 Aralık 2026: [PDF, İngilizce](docs/preprint-vulnerability-tool.pdf)
+
+Hakem değerlendirmesinden geçmemiştir. Claude (Anthropic) desteğiyle hazırlanmıştır.
