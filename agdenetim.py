@@ -415,7 +415,7 @@ def ag_tara(aglar, tekiller, args, uyarilar):
     profil = PROFILLER[args.profil]
     root = os.geteuid() == 0
     hostlar = {}
-    ortak = ["-sV", "--script", NMAP_BETIKLERI, "-T%d" % args.zamanlama, "--open",
+    ortak = ["-sV", "--script", NMAP_BETIKLERI, "-T%d" % args.zamanlama,
              "--max-retries", "2", "--host-timeout", profil["sure"]]
     portlar = ["-p-"] if profil["tcp"] is None else ["-p", tcp_portlari(profil["tcp"])]
     if root:
