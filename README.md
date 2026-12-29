@@ -42,3 +42,7 @@ Tüm seçenekler, raporun okunması, haftalık tarama ve sorun giderme: **[Kulla
 Linux servisleri (SSH, web, TLS, Redis) üzerinde denendi. CVE sorgusu taklit bir NVD sunucusuyla test edildi. Windows (SMB/RDP), SNMP, MongoDB ve Docker kontrolleri henüz gerçek cihazlarda doğrulanmadı.
 
 Bu program sızma testinin yerini tutmaz.
+
+## Lisans
+
+[MIT](LICENSE)
