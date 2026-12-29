@@ -1,0 +1,8 @@
+# Tarama raporları gizli bilgi içerir; depoya eklenmemelidir
+agdenetim-raporlar/
+rapor-*.html
+rapor-*.json
+rapor-*.csv
+hedefler.txt
+*.env
+__pycache__/
