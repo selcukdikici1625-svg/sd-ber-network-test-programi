@@ -6,6 +6,12 @@ Ubuntu için ağ, sunucu ve internete açık servis zafiyet tarayıcısı. Buldu
 
 ![Örnek rapor](docs/ornek-rapor.png)
 
+## Neden bu program?
+
+Küçük ve orta ölçekli kurumlarda unutulmuş bir Telnet servisi, parolasız bir veritabanı veya süresi dolmuş bir sertifika çoğu zaman fark edilmez. Bu program bunları tek komutla bulur, önem sırasına koyar ve nasıl düzeltileceğini Türkçe anlatır.
+
+**Kimler için:** sistem ve ağ yöneticileri, bilgi işlem birimleri, kendi laboratuvarında ağ güvenliği öğrenenler.
+
 ## Kurulum
 
 ```bash
@@ -36,6 +42,8 @@ Raporlar `agdenetim-raporlar/` klasörüne yazılır.
 ## Belgeler
 
 Tüm seçenekler, raporun okunması, haftalık tarama ve sorun giderme: **[Kullanım Kılavuzu](docs/KULLANIM_KILAVUZU.md)**
+
+Ağ sorunlarını inceleme ve bulguları giderme komutları (`ip`, `ss`, `dig`, `ufw`, `tcpdump`, `netplan`): **[Ubuntu Ağ Komutları Rehberi](docs/UBUNTU_AG_KOMUTLARI.md)**
 
 ## Test durumu
 

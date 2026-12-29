@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Bu yazılımı kullanırsanız lütfen aşağıdaki bilgilerle atıf yapın."
+title: "SD-BER NETWORK TEST PROGRAMI"
+abstract: "Ubuntu için ağ, sunucu ve internete açık servis zafiyet tarayıcısı. Bulguları kanıt ve çözüm önerisiyle Türkçe rapora döker."
+type: software
+authors:
+  - given-names: "Selçuk"
+    family-names: "Dikici"
+version: "1.0"
+date-released: "2026-12-30"
+license: MIT
+repository-code: "https://github.com/selcukdikici1625-svg/sd-ber-network-test-programi"
+keywords:
+  - ağ güvenliği
+  - zafiyet taraması
+  - network security
+  - vulnerability scanner
+  - ubuntu
