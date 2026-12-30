@@ -6,7 +6,7 @@ type: software
 authors:
   - given-names: "Selçuk"
     family-names: "Dikici"
-version: "1.0"
+version: "1.1"
 date-released: "2026-12-30"
 license: MIT
 repository-code: "https://github.com/selcukdikici1625-svg/sd-ber-network-test-programi"

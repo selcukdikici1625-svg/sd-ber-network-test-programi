@@ -47,9 +47,11 @@ Ağ sorunlarını inceleme ve bulguları giderme komutları (`ip`, `ss`, `dig`, 
 
 ## Test durumu
 
-Linux servisleri (SSH, web, TLS, Redis) üzerinde denendi. CVE sorgusu taklit bir NVD sunucusuyla test edildi. Windows (SMB/RDP), SNMP, MongoDB ve Docker kontrolleri henüz gerçek cihazlarda doğrulanmadı.
+Linux servisleri (SSH, web, TLS, Redis) üzerinde denendi. CVE eşleştirmesi, gerçek NVD kayıtlarını sunan yerel bir sunucuyla test edildi; canlı NVD servisiyle denenmedi. Samba ve SNMP kontrolleri laboratuvarda denendi. Windows (SMB/RDP), MongoDB ve Docker kontrolleri henüz gerçek cihazlarda doğrulanmadı.
 
 Bu program sızma testinin yerini tutmaz.
+
+Sürüm değişiklikleri: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 
 ## Lisans
 

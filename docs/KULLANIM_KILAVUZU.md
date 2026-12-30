@@ -140,7 +140,7 @@ Her tarama aynı adla üç dosya üretir: `.html` (okumak için), `.csv` (Excel)
 
 1. **Bu taramada eksik kalanlar:** sarı kutu varsa önce onu okuyun. Yapılamayan kontroller burada yazar.
 2. **Öncelikli işler:** en önemli Kritik ve Yüksek bulgular ile yapılacaklar.
-3. **Önceki taramaya göre değişim:** yeni, artık görülmeyen ve doğrulanamayan bulgular. Karşılaştırma için hedefler, profil ve rapor klasörü aynı olmalıdır.
+3. **Önceki taramaya göre değişim:** yeni, artık görülmeyen ve doğrulanamayan bulgular. Karşılaştırma için hedefler, profil ve rapor klasörü aynı olmalıdır. Bir servis bu taramada yanıt vermediyse bulgusu "kapandı" değil "doğrulanamadı" sayılır. Telnet gibi, servisin varlığının kendisi sorun olan bulgularda portun kapanması çözüm kabul edilir.
 4. **Varlık envanteri:** tanımadığınız cihaz veya servis var mı bakın.
 5. **Bulguların ayrıntıları:** kanıt, etkilenen yerler ve çözüm.
 
@@ -152,7 +152,7 @@ Her tarama aynı adla üç dosya üretir: `.html` (okumak için), `.csv` (Excel)
 | Düşük | Uygun olduğunda iyileştirin |
 | Bilgi | Envanter bilgisi; tek başına açık değildir |
 
-**Güven** sütunu bulgunun ne kadar kesin olduğunu gösterir. "Düşük" güvenli CVE bulguları Ubuntu/Debian paketlerinde sık görülür: dağıtım, düzeltmeyi sürüm numarasını değiştirmeden ekler. Bunları sunucuda `--yerel` veya `--ssh` ile doğrulayın.
+**Güven** sütunu bulgunun ne kadar kesin olduğunu gösterir. "Düşük" güvenli CVE bulguları Ubuntu/Debian paketlerinde sık görülür: dağıtım, düzeltmeyi sürüm numarasını değiştirmeden ekler. Bunları sunucuda `--yerel` veya `--ssh` ile doğrulayın. "Düşük" güven, açığın olmadığı anlamına gelmez: güncellenmemiş bir sunucu da aynı sürümü gösterir. Kesin sonuç için sunucuda `--yerel` veya `--ssh` denetimi çalıştırıp bekleyen güvenlik güncellemelerine bakın.
 
 **CVSS** açığın ciddiyetini (0-10), **EPSS** önümüzdeki 30 günde sömürülme olasılığını, **CISA KEV** ise açığın gerçek saldırılarda kullanıldığını gösterir.
 

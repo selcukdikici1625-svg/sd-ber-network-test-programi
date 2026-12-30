@@ -33,7 +33,7 @@ import warnings
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 
-SURUM = "1.0"
+SURUM = "1.1"
 PROGRAM = "SD-BER NETWORK TEST PROGRAMI"
 SEVIYELER = ["Kritik", "Yüksek", "Orta", "Düşük", "Bilgi"]
 NVD_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
@@ -226,6 +226,10 @@ CPE_ESLEME = {
     "vsftpd:vsftpd": ["vsftpd_project:vsftpd"],
 }
 DAGITIM_RE = re.compile(r"ubuntu|debian|\+?deb\d+|\.el\d|red ?hat|centos|\.fc\d+|raspbian", re.I)
+# 9.18.39-0ubuntu0.24.04.9 -> 9.18.39: dağıtım eki NVD sürüm aralıklarında yoktur
+DAGITIM_EKI_RE = re.compile(r"[-+~][0-9A-Za-z.+~]*(ubuntu|deb\d|el\d|fc\d)[0-9A-Za-z.+~]*$", re.I)
+# nmap güncel Samba sunucularının tamamını 4.6.2 olarak bildirir; bu sürümle CVE sorgulanmaz
+GUVENILMEZ_CPE = {"cpe:/a:samba:samba:4.6.2"}
 AD_RE = re.compile(r"^(?=.{1,253}$)[A-Za-z0-9_]([A-Za-z0-9_-]*[A-Za-z0-9])?(\.[A-Za-z0-9_]([A-Za-z0-9_-]*[A-Za-z0-9])?)*$")
 
 
@@ -583,7 +587,12 @@ def http_kontrol(host, p, dis):
     ip, no, tls, cikti = host["ip"], p["port"], p["tls"] or p["servis"] == "https", []
     port = "%d/tcp" % no
     ekle = (lambda *a, **k: cikti.append(bulgu(*a, **k)))
-    al = (lambda yol: http_al(ip, host["ad"], no, tls, yol))
+
+    def al(yol):
+        yanit = http_al(ip, host["ad"], no, tls, yol)
+        if yanit is None or yanit[0] >= 500:
+            p["http_hata"] = True  # sunucu hatasında önceki web bulguları 'kapandı' sayılmaz
+        return yanit
 
     # Oturumsuz açık veri/yönetim API'leri
     for ozel, yol, imza, kimlik in ((9200, "/", '"cluster_name"', "elasticsearch-acik"),
@@ -648,7 +657,10 @@ def cpe23(cpe22):
     p = [urllib.parse.unquote(x) for x in cpe22.replace("cpe:/", "", 1).split(":")]
     if len(p) < 4 or not re.match(r"\d", p[3]):
         return []
+    if cpe22 in GUVENILMEZ_CPE:
+        return []
     tur, uretici, urun, surum = p[:4]
+    surum = DAGITIM_EKI_RE.sub("", surum)
     guncelleme = p[4] if len(p) > 4 and p[4] else "*"
     m = re.match(r"^(\d+(?:\.\d+)*)(p\d+)$", surum)
     if m and urun == "openssh":
@@ -751,6 +763,9 @@ def puan_seviye(p):
 def cve_tara(hostlar, kaynak):
     # Aynı ürün birden çok üretici adıyla geçebilir (redis:redis, redislabs:redis); tek bulguda birleştir.
     istekler = {}
+    # Bir servis dağıtım paketi olduğunu gösteriyorsa aynı konaktaki diğer servisler de büyük olasılıkla öyledir.
+    dagitimli = {h["ip"] for h in hostlar.values() for p in h["portlar"]
+                 if DAGITIM_RE.search(" ".join((p["surum"], p["ek"])))}
     for h in hostlar.values():
         for p in h["portlar"]:
             urunler = {}
@@ -775,7 +790,7 @@ def cve_tara(hostlar, kaynak):
             en = max((c["puan"] or 0) for c in cveler)
             kev = any(c["kev"] for c in cveler)
             sev = "Kritik" if kev else puan_seviye(en)
-            dagitim = DAGITIM_RE.search(" ".join((p["surum"], p["ek"])))
+            dagitim = h["ip"] in dagitimli
             guven, not_ = "Orta", "Eşleşme servis başlığındaki sürüme dayanır; paketi sunucuda doğrulayın."
             if dagitim:
                 guven = "Düşük"
@@ -943,6 +958,9 @@ def ssh_denetim(hedef):
 
 # --------------------------------------------------------------------------- karşılaştırma
 
+VARLIK_BULGULARI = {"telnet", "ftp", "r-servis", "tftp", "servis-internete-acik"}
+
+
 def anahtar(b):
     return "%s|%s|%s" % (b["kimlik"], b["host"], b["port"])
 
@@ -966,6 +984,15 @@ def karsilastir(rapor, onceki):
         if k in yeni:
             continue
         olculdu = b["host"] in gorulen and not (b["kimlik"].startswith("cve-") and not rapor["cve_tamam"])
+        # Port bu kez açık görülmediyse ayar ölçülememiştir. Servisin varlığı bulgunun kendisiyse
+        # (ör. Telnet) portun kapanması çözümdür; ancak konaktan en az bir açık port görülmelidir.
+        if olculdu and b["port"] and b["host"] in rapor["hostlar"]:
+            acik = {"%d/%s" % (p["port"], p["proto"]) for p in rapor["hostlar"][b["host"]]["portlar"]}
+            if b["port"] not in acik:
+                olculdu = bool(acik) and b["kimlik"] in VARLIK_BULGULARI
+            elif b["kimlik"].startswith("http-"):
+                olculdu = not any(p.get("http_hata") for p in rapor["hostlar"][b["host"]]["portlar"]
+                                  if "%d/%s" % (p["port"], p["proto"]) == b["port"])
         (kapanan if olculdu else belirsiz).append(b)
     return {"tarih": onceki["baslangic"], "acilan": acilan, "kapanan": kapanan,
             "belirsiz": belirsiz, "yeni_cve": yeni_cve}
