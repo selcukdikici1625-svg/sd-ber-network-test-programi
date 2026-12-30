@@ -59,4 +59,4 @@ Bu program sızma testinin yerini tutmaz.
 
 Selçuk Dikici, *An Open Vulnerability Assessment Tool with Distribution-Aware CVE Reporting for Small IT Teams*, 30 Aralık 2026: [PDF, İngilizce](docs/preprint-vulnerability-tool.pdf) · DOI: [10.5281/zenodo.25772359](https://doi.org/10.5281/zenodo.25772359)
 
-Hakem değerlendirmesinden geçmemiştir. Claude (Anthropic) desteğiyle hazırlanmıştır.
+Hakem değerlendirmesinden geçmemiştir.
